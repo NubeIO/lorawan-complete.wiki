@@ -7,6 +7,10 @@
     application/1/device/a81758fffe069a87/event/up
     ```
 
+Docker may also need updating:
+```
+sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-ce docker-ce-cli docker-compose
+```
 ---
 (Copy each line in code sections individually to execute)
 
