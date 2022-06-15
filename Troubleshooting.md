@@ -40,6 +40,8 @@ journalctl -u lorawan-gateway -f
 
 Things that could be wrong:
 - PicoGW/Nfuse concentrators require a reset script `reset-rj12-all.py`.
+    - **Error:** `/usr/bin/python: can't open file '/home/pi/reset-rj12-all.py': [Errno 2] No such file or directory`
+    - Script here: [reset-rj12-all.py](https://github.com/NubeIO/rubix-pi-image/blob/main/scripts/rubix/reset-rj12-all.py)
     - Make sure this script is in the _HOME_ dir (i.e. `/home/pi`).
     - This script had an error in it for ages on lots of RC images. One pin number was wrong. Edit it to make sure all the pin numbers match in each group.
 - Have you installed the correct gateway service for the connected concentrator? **Rak** vs **Nfuse**.
@@ -99,6 +101,32 @@ application/1/device/a81758fffe069a87/event/up
 1. Check your device EUI is correct.
 1. If the server has been installed poorly or messed with the application ID could be different.
     - Go to the web app and check what number is next to the application (normally _default_)
+
+### Gateway Not Seen
+Could be caused by the following:
+- Reinstalling gateway
+- Installing server before gateway
+- Errors while installing gateway and installing server after without realising
+- Etc.
+1. Check gateway is added to server and has correct `Gateway Id`. Get the GW Id with:
+    1. if gateway is running
+    ```
+    journalctl -u lorawan-gateway.service | grep "gateway MAC address" | awk 'NF>1{print $NF}'
+    ```
+    2. OR
+    (assuming inside `lorawan-complete-x.x.x/`)
+    ```
+    cat gateway/pico/pkt_fwd/global_conf.json | grep "gateway_ID"
+    or
+    cat gateway/rak/packet_forwarder/lora_pkt_fwd/global_conf.json | grep "gateway_ID"
+    ```
+
+#### Check what gateway is installed
+assuming inside `lorawan-complete-x.x.x/`
+```
+ls gateway/
+```
+
 
 ## Updating
 
