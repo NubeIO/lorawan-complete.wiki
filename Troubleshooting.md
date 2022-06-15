@@ -99,3 +99,46 @@ application/1/device/a81758fffe069a87/event/up
 1. Check your device EUI is correct.
 1. If the server has been installed poorly or messed with the application ID could be different.
     - Go to the web app and check what number is next to the application (normally _default_)
+
+## Updating
+
+### Certificate Expired
+**Error Examples:**  
+```
+pi@raspberrypi:~ $ sudo apt update
+Ign:1 https://download.docker.com/linux/raspbian buster InRelease
+Err:2 https://download.docker.com/linux/raspbian buster Release                                                       
+  Certificate verification failed: The certificate is NOT trusted. The certificate issuer is unknown. The certificate chain uses expired certificate.  Could not handshake: Error in the certificate verification. [IP: 18.67.111.89 443]
+Ign:3 https://deb.nodesource.com/node_14.x buster InRelease                                                           
+Err:4 https://deb.nodesource.com/node_14.x buster Release                                                             
+  Certificate verification failed: The certificate is NOT trusted. The certificate issuer is unknown. The certificate chain uses expired certificate.  Could not handshake: Error in the certificate verification. [IP: 23.48.250.24 443]
+0% [Connecting to edgeportal.det.nsw.edu.au (10.254.254.254)]
+```
+```
+pi@raspberrypi:~ $ wget https://github.com/NubeIO/lorawan-complete/archive/refs/tags/v$LORAWAN_VERSION.zip
+--2022-06-15 10:02:34--  https://github.com/NubeIO/lorawan-complete/archive/refs/tags/v2.2.1.zip
+Resolving github.com (github.com)... 13.236.229.21
+Connecting to github.com (github.com)|13.236.229.21|:443... connected.
+ERROR: The certificate of ‘github.com’ is not trusted.
+ERROR: The certificate of ‘github.com’ doesn't have a known issuer.
+ERROR: The certificate of ‘github.com’ has expired.
+```
+
+**Fix:** You are probably connected to a different restricted network like a school
+1. Check which interface to disable with 
+    ```
+    ifconfig
+    ```
+2. Disable interface
+    ```
+    sudo ifconfig <interface> down
+    sudo systemctl restart networking.service systemd-networkd.service systemd-resolved.service
+    sudo apt update
+    ```
+5. continue with what you were doing
+...
+6. Re-enable other network and reboot
+    ```
+    sudo ifconfig <interface> up
+    sudo reboot
+    ```
