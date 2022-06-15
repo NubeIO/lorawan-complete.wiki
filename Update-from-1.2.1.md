@@ -44,8 +44,9 @@ sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-c
 
     cd lorawan-complete-$LORAWAN_VERSION/
     ```
+3. Add `reset-rj12-all.py` script to `/home/pi/reset-rj12-all.py` from [reset-rj12-all.py](https://github.com/NubeIO/rubix-pi-image/blob/main/scripts/rubix/reset-rj12-all.py)
 
-3. Install as normal
+4. Install as normal
     ```
     sudo bash install-gateway-rak2247.sh -h
     OR
