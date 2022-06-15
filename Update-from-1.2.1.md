@@ -28,6 +28,10 @@ sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-c
     ```
 
 2. Download and prep new version
+    
+    One liner available [here](https://github.com/NubeIO/lorawan-complete/blob/master/README.md#download)
+
+    OR:
 
     Fill out version first first command (i.e. x.x.x -> 2.1.0)
     ```
