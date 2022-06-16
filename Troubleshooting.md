@@ -96,7 +96,7 @@ Check the topic:
 ```
 application/<app_ID>/device/<device_EUI>/event/up
  i.e.
-application/1/device/a81758fffe069a87/event/up
+application/+/device/a81758fffe069a87/event/up
 ```
 1. Check your device EUI is correct.
 1. If the server has been installed poorly or messed with the application ID could be different.
