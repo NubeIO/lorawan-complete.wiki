@@ -4,7 +4,7 @@
 - **This does not backup any of the old device date! You will need to manually back it up and add it after.**
 - Remember the mqtt uplink topic changes:
     ```
-    application/1/device/a81758fffe069a87/event/up
+    application/+/device/a81758fffe069a87/event/up
     ```
 
 Docker may also need updating:
