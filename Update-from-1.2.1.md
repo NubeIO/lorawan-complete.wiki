@@ -1,4 +1,4 @@
-# Step to upgrade LoRaWAN install from v1.2.1
+# Steps to upgrade LoRaWAN install from v1.2.1
 
 **Notes:**
 - **This does not backup any of the old device date! You will need to manually back it up and add it after.**
@@ -7,10 +7,6 @@
     application/+/device/a81758fffe069a87/event/up
     ```
 
-Docker may also need updating:
-```
-sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-ce docker-ce-cli docker-compose
-```
 ---
 (Copy each line in code sections individually to execute)
 
@@ -27,7 +23,14 @@ sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-c
     sudo rm -r lorawan-complete-1.2.1/ lorawan-complete-1.2.1.zip
     ```
 
-2. Download and prep new version
+2. Update Docker
+    ```
+    sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-ce docker-ce-cli docker-compose
+    ```
+
+3. Update scripts. Follow [update-from-2.2.1](https://github.com/NubeIO/lorawan-complete/wiki/Update-from-2.2.1)
+
+4. Download and prep new version
     
     One liner available [here](https://github.com/NubeIO/lorawan-complete/blob/master/README.md#download)
 
@@ -48,9 +51,10 @@ sudo apt update && sudo apt --only-upgrade install containerd.io docker docker-c
 
     cd lorawan-complete-$LORAWAN_VERSION/
     ```
-3. Add `reset-rj12-all.py` script to `/home/pi/reset-rj12-all.py` from [reset-rj12-all.py](https://github.com/NubeIO/rubix-pi-image/blob/main/scripts/rubix/reset-rj12-all.py)
 
-4. Install as normal
+5. Add `reset-rj12-all.py` script to `/home/pi/reset-rj12-all.py` from [reset-rj12-all.py](https://github.com/NubeIO/rubix-pi-image/blob/main/scripts/rubix/reset-rj12-all.py)
+
+6. Install as normal
     ```
     sudo bash install-gateway-rak2247.sh -h
     OR
