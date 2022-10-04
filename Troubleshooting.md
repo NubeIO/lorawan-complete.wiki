@@ -170,3 +170,10 @@ ERROR: The certificate of ‘github.com’ has expired.
     sudo ifconfig <interface> up
     sudo reboot
     ```
+
+## Device Issues
+
+### Not joining
+Check the "Device Data" tab under a device to check for errors. Possible errors:
+- `"join-server returned error: response error, code: MICFailed, description: invalid mic"`  
+    Means the key is most likely incorrect. Check the key matches what is read from the device.
