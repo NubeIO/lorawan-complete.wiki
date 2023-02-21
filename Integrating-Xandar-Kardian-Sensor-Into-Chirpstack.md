@@ -19,7 +19,9 @@ Stats interval (seconds): 30
 Enabled channels: 8, 9, 10, 11, 12, 13, 14, 15
 ```
 
-3. Create a device profile for Xandar Kardian devices.
+3. Create a gateway using the gateway profile created in Step#2.
+
+4. Create a device profile for Xandar Kardian devices.
 
 Use the following settings. Leave the default values if not included.
 ```
@@ -36,4 +38,4 @@ CODEC:
   - Encode JS codec code: <copy and paste the encode JS codec code from XK>
 ```
 
-4. 
+5. 
