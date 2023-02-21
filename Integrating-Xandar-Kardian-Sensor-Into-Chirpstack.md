@@ -1,4 +1,4 @@
-# Steps to integrate Xandar Kardian sensors into Chirpstack
+# Steps to integrate Xandar Kardian (XK) sensors into Chirpstack
 ## Xandar Kardian People Counting Sensor
 ### Prerequisites
 1. Connect the Xandar Kardian People Counting Sensor into the Xandar Kardian gateway (GW) as described in the installation manual https://www.xkcorp.com/company/manuals-and-datasheet/
@@ -10,13 +10,30 @@
 ### Steps
 1. Login into Chirpstack.
 
-2. Create a device profile for Xandar Kardian sensor.
+2. Create a gateway profile for Xandar Kardian GW.
 
-Use the following settings.
+Use the following settings. Make sure to enable the channels from 8-15.
+```
+Name: <your desired name for the gateway profile, e.g. au915-1>
+Stats interval (seconds): 30
+Enabled channels: 8, 9, 10, 11, 12, 13, 14, 15
+```
+
+3. Create a device profile for Xandar Kardian devices.
+
+Use the following settings. Leave the default values if not included.
 ```
 General:
+  - Device profile name: <your desired name for the device profile, e.g. XK300>
+  - LoRaWAN MAC version: 1.0.3
+  - LoRaWAN Regional Parameters revision: B
+
 JOIN (OTAA / BP):
+  - Device supports OTAA: Checked
+
 CODEC:
+  - Decode JS codec code: <copy and paste the decode JS codec code from XK>
+  - Encode JS codec code: <copy and paste the encode JS codec code from XK>
 ```
 
-3. 
+4. 
