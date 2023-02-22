@@ -19,7 +19,7 @@ Stats interval (seconds): 30
 Enabled channels: 8, 9, 10, 11, 12, 13, 14, 15
 ```
 
-3. Create a gateway using the gateway profile created in Step#2.
+3. Create a gateway using the gateway profile created in Step#2. You should have created a service profile which is needed in this step. In the service profile make sure the "Add gateway meta-data" option is ticked.
 
 4. Create a device profile for Xandar Kardian devices.
 
