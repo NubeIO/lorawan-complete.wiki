@@ -150,3 +150,12 @@ deviceProfileID:"23e5b639-6fbb-429e-8570-7435fe9e24c7"
 deviceProfileName:"XK300"
 ```
 
+11. Check for MQTT publish messages from Chirpstack.
+You can check and view the published messages on the controller from the command line (via SSH session, see Step#8).
+```
+mosquitto_sub -h 127.0.0.1 -p 1883 -t '#'
+```
+Example MQTT published message from a XK people counting sensor
+```
+{"applicationID":"1","applicationName":"default-app","deviceName":"XK300","deviceProfileName":"XK300","deviceProfileID":"23e5b639-6fbb-429e-8570-7435fe9e24c7","devEUI":"60c5a8fffe78db29","rxInfo":[{"gatewayID":"3338333035003e00","uplinkID":"4de598c9-d374-4051-a40c-2250027c77ec","name":"default-gateway","rssi":-63,"loRaSNR":9,"location":{"latitude":0,"longitude":0,"altitude":0}}],"txInfo":{"frequency":916800000,"dr":5},"adr":true,"fCnt":3366,"fPort":2,"data":"MDMwMTAwMzA3MDAwNzMzMDAwMDAwMDE=","object":{"Radar0":{"appNum":"30","longTermIndex":"0001","peopleNum":"000","presenceStatus":"0","serialNum":"100307000733"}}}
+```
